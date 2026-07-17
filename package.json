@@ -1,0 +1,12 @@
+{
+  "name": "edumind",
+  "private": true,
+  "scripts": {
+    "backend": "npm --prefix backend run dev",
+    "frontend": "npm --prefix frontend start",
+    "start": "npm run backend"
+  },
+  "dependencies": {
+    "mongodb": "^7.3.0"
+  }
+}

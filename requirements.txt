@@ -1,0 +1,115 @@
+1. Install MongoDB
+If winget is available:
+
+winget install --id MongoDB.Server -e --silent
+
+
+
+
+If not, download and install MongoDB Community Server from:
+
+https://www.mongodb.com/try/download/community
+
+
+After install, make sure MongoDB service is running:
+
+Get-Service -Name MongoDB*
+
+cd "C:\path\to\edumind v1\backend"
+npm install
+
+4. Configure environment
+Copy the example env file:
+
+Edit .env and set:
+MONGODB_URI=mongodb://127.0.0.1:27017/edumind
+JWT_SECRET=<your-secret>
+GROQ_API_KEY=<your-groq-api-key>
+CLIENT_URL=http://localhost:3000
+
+
+5. Start the app
+Open one terminal for backend:
+
+
+
+cd edumind/backend
+npm install
+
+
+npm run dev      # with auto-reload (nodemon)
+# or
+npm start        # without
+
+
+
+cd edumind/frontend
+npm install
+npm start
+
+
+🌐 MongoDB Atlas Setup (5 minutes)
+Step 1 — Create a free account
+Go to 👉 mongodb.com/cloud/atlas/register and sign up.
+
+Step 2 — Create a free cluster
+
+After login, click "Build a Database"
+Choose M0 Free tier
+Pick any region (closest to you, e.g. Mumbai)
+Click "Create"
+
+Step 3 — Create a database user
+When it asks you to create a user:
+
+Username: edumind
+Password: something strong, e.g. Edumind@2024 (save this!)
+Click "Create User"
+
+
+Step 4 — Allow your IP
+
+It will ask "Where would you like to connect from?"
+Click "Add My Current IP Address"
+Or for easy dev, enter 0.0.0.0/0 to allow all IPs → click "Add Entry"
+Click "Finish and Close"
+
+
+Step 5 — Get your connection string
+
+On your cluster, click "Connect"
+Choose "Drivers"
+Select Driver: Node.js, Version: 5.5 or later
+Copy the connection string — it looks like this:
+
+
+mongodb+srv://edumind:<password>@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
+
+
+Replace <password> with your actual password (e.g. Edumind@2024)
+
+Step 6 — Paste it into your .env
+Open backend/.env and update MONGODB_URI:
+
+PORT=5000
+MONGODB_URI=mongodb+srv://edumind:Edumind@2024@cluster0.xxxxx.mongodb.net/edumind?retryWrites=true&w=majority
+JWT_SECRET=edumind_super_secret_jwt_key_change_this
+GROQ_API_KEY=gsk_xxxxxxxxxxxxxxxxxxxxxxxx
+CLIENT_URL=http://localhost:3000
+
+
+Step 7 — Start the backend
+
+cd backend
+npm run dev
+
+✅ MongoDB Connected
+🚀 Server running on port 5000
+
+
+# find PID using port 5000
+netstat -ano | findstr :5000
+# then replace <PID> with the number shown and force kill it
+taskkill /PID <PID> /F
+
+
